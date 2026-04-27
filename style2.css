@@ -1,0 +1,314 @@
+:root {
+    /* Обновляем палитру под новый фон */
+    --bg-gradient: linear-gradient(90deg, rgba(112, 104, 104, 1) 1%, rgba(148, 141, 141, 1) 52%);
+    --text-main: #ffffff; /* Теперь основной текст белый */
+    --text-muted: #e0e0e0; /* Мутный текст светло-серый */
+    --accent: #ffffff;    /* Акценты тоже белые для строгости */
+    --border: rgba(255, 255, 255, 0.2); /* Тонкие светлые границы */
+    --card-bg: rgba(255, 255, 255, 0.05); /* Полупрозрачные подложки для блоков */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: #706868; /* Основной цвет */
+    background: var(--bg-gradient); /* Ваш градиент */
+    color: var(--text-main); 
+    line-height: 1.7; 
+    min-height: 100vh;
+}
+
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+/* Навигация — делаем прозрачной и стеклянной */
+.top-nav { 
+    border-bottom: 1px solid var(--border); 
+    padding: 20px 0; 
+    background: rgba(112, 104, 104, 0.8); 
+    backdrop-filter: blur(10px);
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+}
+
+.logo span { color: #ffffff; border-bottom: 2px solid #fff; }
+.menu a { color: var(--text-main); opacity: 0.8; transition: 0.3s; }
+.menu a:hover { opacity: 1; }
+
+/* Шапка (Hero) */
+.info-hero { 
+    padding: 80px 0; 
+    border-bottom: 1px solid var(--border); 
+    margin-bottom: 60px;
+    background: rgba(0, 0, 0, 0.1); /* Легкое затемнение для объема */
+}
+
+/* Информационные блоки */
+.info-section { margin-bottom: 80px; }
+.label { color: #ffffff; opacity: 0.6; border-left: 3px solid #fff; padding-left: 10px; }
+
+.info-grid-simple, .info-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 30px;
+}
+
+/* Эффект карточек на темном фоне */
+.info-card-text, .list-item {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.info-card-text:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.info-card-text h3, .list-item strong {
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+
+
+/* Адаптация под Samsung A10s (360px) */
+@media screen and (max-width: 500px) {
+    body { background: #706868; } /* Упрощаем фон для мобильных для скорости */
+    
+    .flex-nav { flex-direction: column; gap: 15px; }
+    .menu { gap: 15px; font-size: 0.8rem; }
+    
+    .info-hero h1 { font-size: 1.8rem; }
+    
+    .info-grid-simple, .info-list-grid {
+        grid-template-columns: 1fr !important;
+        padding: 0;
+    }
+}
+
+
+
+/* Стиль для официального блока */
+#official-info {
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.05); /* Легкое выделение фона */
+}
+
+.info-card-text h3 {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Адаптация для мобильных (360px) */
+@media screen and (max-width: 500px) {
+    #official-info .info-grid-simple {
+        grid-template-columns: 1fr !important;
+        gap: 30px;
+    }
+    
+    .info-card-text {
+        text-align: left;
+    }
+}
+/* Компактный строгий футер */
+.main-footer {
+    padding: 40px 0;
+    background: rgba(0, 0, 0, 0.2); /* Чуть темнее основного фона */
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-brand .logo {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.footer-brand p {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.footer-legal {
+    text-align: right;
+    font-size: 0.85rem;
+}
+
+/* Адаптивность для Samsung A10s (500px) */
+@media screen and (max-width: 500px) {
+    .main-footer {
+        padding: 30px 0;
+    }
+
+    .footer-content {
+        flex-direction: column; /* Элементы один под другим */
+        gap: 20px;
+        text-align: center;
+    }
+
+    .footer-legal {
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 15px;
+        width: 100%;
+    }
+}
+
+/* Стили для страницы контактов */
+.info-card-text .label {
+    border-left: none;
+    padding-left: 0;
+    font-size: 0.7rem;
+    margin-bottom: 5px;
+    opacity: 0.5;
+}
+
+.info-card-text h3 {
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* Адаптация Samsung A10s (360px) */
+@media screen and (max-width: 500px) {
+    .info-grid-simple {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .info-card-text {
+        padding: 25px;
+        background: rgba(255, 255, 255, 0.03);
+    }
+}
+
+/* Стили прайс-листа */
+.price-table {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-top: 20px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.price-row:last-child { border-bottom: none; }
+.price-row:hover { background: rgba(255, 255, 255, 0.05); }
+
+.price-row span { color: var(--text-muted); font-size: 1.05rem; }
+.price-row strong { color: #fff; font-weight: 600; font-size: 1.1rem; }
+
+/* Адаптация под Samsung A10s (360px) */
+@media screen and (max-width: 500px) {
+    .price-row {
+        flex-direction: column; /* На телефоне цена под названием */
+        align-items: flex-start;
+        gap: 5px;
+        padding: 15px;
+    }
+    
+    .price-row strong {
+        color: var(--accent); /* Подсветим цену на мобильном */
+        font-size: 1rem;
+    }
+
+    .price-row span {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* Адаптация страницы "О клинике" под Samsung A10s (500px и ниже) */
+@media screen and (max-width: 500px) {
+    
+    /* 1. Навигация: Делаем компактной */
+    .flex-nav {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto; /* Горизонтальный скролл меню */
+        width: 100%;
+        gap: 15px;
+        padding: 10px;
+        scrollbar-width: none;
+    }
+    .menu::-webkit-scrollbar { display: none; }
+
+    /* 2. Шапка страницы */
+    .info-hero {
+        padding: 40px 0;
+        text-align: left;
+    }
+
+    .info-hero h1 {
+        font-size: 1.6rem;
+        line-height: 1.2;
+    }
+
+    /* 3. Основной текст */
+    .full-info-section {
+        padding: 40px 0;
+    }
+
+    .full-info-section h2 {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+
+    .full-info-section p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* 4. Сетки технологий: Переводим в 1 колонку */
+    .info-grid-simple {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .info-card-text {
+        padding: 20px;
+    }
+
+    /* 5. Список стандартов */
+    .detailed-list li {
+        font-size: 0.9rem;
+        display: flex;
+        flex-direction: column; /* Заголовок над текстом */
+        gap: 5px;
+    }
+
+    .detailed-list li strong {
+        display: block;
+        width: 100%;
+        color: #fff;
+    }
+
+    /* Футер */
+    .simple-footer {
+        padding: 30px 0;
+        font-size: 0.8rem;
+    }
+}
